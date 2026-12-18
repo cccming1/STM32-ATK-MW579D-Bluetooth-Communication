@@ -1,12 +1,14 @@
-# 屏幕聊天模块
+# Touchscreen chat module
 
-- chat_model：不依赖HAL的UTF-8分包、消息历史、输入草稿与长度处理。
-- chat_font：由开源Unifont生成的7444个非ASCII字形；见third_party/unifont。
-- chat_draw：16px文字合成，按行写屏，不使用全屏帧缓冲。
-- chat：PHONE / RECEIVED与STM32 / UART SENT气泡、键盘、状态与触摸。
+- `chat_model`: HAL-independent UTF-8 stream handling, message history, draft editing and length limits.
+- `chat_font`: 7444 non-ASCII glyphs derived from Unifont; see third_party/unifont.
+- `chat_draw`: 16-pixel text rendering through row writes, without a full-screen framebuffer.
+- `chat`: PHONE / RECEIVED and STM32 / UART SENT bubbles, keyboard, status and touch handling.
 
-Chat_Init注册BLE_SetReceiver，BLE_Update在前台交付原始字节。注册后不会自动回复PONG；手机收到的文字由屏幕SEND发送。接收错误用空回调清理未完成消息。CR/LF结束消息，无换行时150ms静默收尾；未完成UTF-8字符等待至1秒。每条160字节，超长按完整字符分成续条；仅保留最近8条，掉电不保存。字库外字符显示占位框，数据仍按Unicode保存。
+Chat_Init registers BLE_SetReceiver. BLE_Update delivers raw bytes in foreground context. Registering the callback disables automatic PONG replies; SEND transmits the screen draft. An empty callback signals a receive fault and discards partial input.
 
-键盘支持英文大小写、数字、符号、SPACE、DEL、SEND；需要松手再按，不支持拼音输入。OLDER/NEWER查看历史。发送格式STM32: <text>\r\n；UART成功不代表手机已收到，需要订阅Notify。断线或UART失败时保留草稿。
+CR/LF ends a message. Otherwise 150 ms of UART silence completes it; incomplete UTF-8 characters wait up to one second. Each message holds 160 bytes. Longer input is split at character boundaries into continuation messages. The latest eight messages are kept in RAM. Unsupported glyphs use placeholders while Unicode data is retained.
 
-完整操作、接线与验证范围见工程根目录README.md。
+The keyboard supports ASCII letters, case switching, digits, symbols, SPACE, DEL and SEND. Release a key before pressing it again. OLDER/NEWER scroll history. The outgoing format is `STM32: <text>\r\n`. UART success does not confirm phone receipt; subscribe to Notify. A disconnected or failed transmission preserves the draft.
+
+See the project README for wiring, operation and validation scope.

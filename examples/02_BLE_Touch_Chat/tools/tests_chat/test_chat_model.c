@@ -8,7 +8,7 @@ int main(void){
  const unsigned char cn[]={0xE4,0xBD,0xA0,0xE5,0xA5,0xBD};
  ChatModel_Receive(&s,cn,1,0);ChatModel_Tick(&s,500);assert(s.count==0);
  ChatModel_Receive(&s,cn+1,2,501);ChatModel_Receive(&s,cn+3,3,502);
- ChatModel_Tick(&s,653);assert(s.count==1 && !strcmp(s.messages[0].text,"你好"));
+ ChatModel_Tick(&s,653);assert(s.count==1 && !strcmp(s.messages[0].text,"\u4f60\u597d"));
  ChatModel_Receive(&s,(const uint8_t *)"one\r\ntwo\n",9,700);assert(s.count==3);
  assert(!strcmp(s.messages[1].text,"one")&&!strcmp(s.messages[2].text,"two"));
  ChatModel_Receive(&s,cn,1,800);ChatModel_Receive(&s,0,0,800);ChatModel_Tick(&s,1900);assert(s.count==3);

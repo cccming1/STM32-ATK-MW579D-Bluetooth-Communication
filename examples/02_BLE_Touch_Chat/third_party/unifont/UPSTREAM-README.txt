@@ -163,7 +163,7 @@ src/hexrotate to simplify rotating some glyphs such as Mongolian,
 which can be written vertically or horizontally.
 
 Paul Hardy wrote all the C programs except for hex2otf.c, which
-何志翔 (He Zhixiang) contributed.
+He Zhixiang contributed.
 
 
 Unifont AUTHORS

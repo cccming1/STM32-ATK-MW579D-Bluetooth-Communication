@@ -19,7 +19,7 @@ void Screen_LCD_WriteRow(uint16_t x,uint16_t y,const uint16_t *p,uint16_t n){ass
 static void touch(unsigned x,unsigned y,int n){ticks+=10;px=x;py=y;pending=n;Chat_Update();}
 static void press(unsigned x,unsigned y){touch(x,y,1);touch(x,y,0);}
 int main(int argc,char **argv){
- Chat_Init(1);const char *s="手机来信：你好！Hello, STM32.\n";receiver((const uint8_t *)s,(uint16_t)strlen(s));ticks+=200;Chat_Update();
+ Chat_Init(1);const char *probe="\u4f60\u597d\n";receiver((const uint8_t *)probe,(uint16_t)strlen(probe));ticks+=200;Chat_Update();const char *s="Phone says: Hello, STM32.\n";receiver((const uint8_t *)s,(uint16_t)strlen(s));ticks+=200;Chat_Update();
  press(40,740); /* uppercase */
  press(10+5*46+20,630+20); /* H */
  touch(10+2*46+20,584+20,1);touch(10+2*46+20,584+20,1);touch(0,0,0); /* E: held touch must not repeat */
@@ -27,7 +27,7 @@ int main(int argc,char **argv){
  press(10+8*46+20,584+20); /* O */
  linked=0;press(400,740);assert(sent_count==0);
  linked=1;press(400,740);assert(sent_count==1&&!strcmp(sent,"STM32: HELLO\r\n"));
- s="已收到！可以开始聊天了。\n";receiver((const uint8_t *)s,(uint16_t)strlen(s));ticks+=200;Chat_Update();
+ s="Received! Ready to chat.\n";receiver((const uint8_t *)s,(uint16_t)strlen(s));ticks+=200;Chat_Update();
  press(370,18);press(430,18); /* history bounds */
  FILE *f=fopen(argc>1?argv[1]:"chat_preview.ppm","wb");assert(f);fprintf(f,"P6\n480 800\n255\n");
  for(unsigned y=0;y<800;y++)for(unsigned x=0;x<480;x++){unsigned v=frame[y][x];unsigned char c[3]={((v>>11)&31)*255/31,((v>>5)&63)*255/63,(v&31)*255/31};fwrite(c,1,3,f);}fclose(f);
