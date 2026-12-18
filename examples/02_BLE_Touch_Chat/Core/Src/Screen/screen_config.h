@@ -1,0 +1,5 @@
+#ifndef SCREEN_CONFIG_H
+#define SCREEN_CONFIG_H
+#define SCREEN_TOUCH_ENABLED 1
+#define SCREEN_POLL_MS 1U
+#endif
